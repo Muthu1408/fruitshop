@@ -3,7 +3,10 @@
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
-
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |-----------------------------------------
@@ -46,3 +49,28 @@ Route::get('/admin/products/edit/{id}',[AdminProductController::class,'edit']);
 Route::post('/admin/products/update/{id}',[AdminProductController::class,'update']);
 
 Route::get('/admin/products/delete/{id}',[AdminProductController::class,'delete']);
+
+Route::get('/admin/orders', [OrderController::class,'index']);
+
+Route::get('/admin/orders/{id}', [OrderController::class,'show']);
+
+Route::get('/my-orders', [OrderController::class,'customerOrders']);
+
+
+Route::post('/add-to-cart/{id}', [CartController::class,'add']);
+Route::get('/cart', [CartController::class,'index']);
+Route::get('/remove-from-cart/{id}', [CartController::class,'remove']);
+Route::post('/cart/increase/{id}', [CartController::class,'increase']);
+Route::post('/cart/decrease/{id}', [CartController::class,'decrease']);
+
+Route::get('/checkout', [CartController::class,'checkout']);
+Route::post('/place-order', [CartController::class,'placeOrder']);
+
+
+Route::get('/register',[AuthController::class,'showRegister']);
+Route::post('/register',[AuthController::class,'register']);
+
+Route::get('/login',[AuthController::class,'showLogin']);
+Route::post('/login',[AuthController::class,'login']);
+
+Route::get('/logout',[AuthController::class,'logout']);

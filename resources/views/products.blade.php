@@ -1,62 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 
-<title>Products</title>
+    <meta charset="UTF-8">
+    <title>Products</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .btn {
+            border-radius: 8px;
+        }
+
+        .product-title {
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+    </style>
 
 </head>
 
 <body>
 
 <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
 
-<nav class="navbar navbar-dark bg-dark">
+        <a class="navbar-brand" href="#"> Fruit Store</a>
 
-<div class="container">
+        <div class="ms-auto d-flex align-items-center">
 
-<span class="navbar-brand">Fruit Store</span>
+            <a href="/cart" class="btn btn-success btn-sm me-2">Cart</a>
 
-<a href="/admin/login" class="btn btn-warning">Admin Login</a>
+            @if(session('user_id'))
+                <a href="/my-orders" class="btn btn-info btn-sm me-2">My Orders</a>
+                <a href="/logout" class="btn btn-danger btn-sm me-2">Logout</a>
+            @else
+                <a href="/login" class="btn btn-primary btn-sm me-2">Login</a>
+                <a href="/register" class="btn btn-success btn-sm me-2">Register</a>
+            @endif
 
-</div>
+            <a href="/admin/login" class="btn btn-warning btn-sm">Admin</a>
 
+        </div>
+    </div>
 </nav>
 
+<!-- Content -->
+<div class="container py-4">
 
-<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Products</h3>
+    </div>
 
-<h2 class="mb-4">Products</h2>
+    <!-- Success Message -->
+    @if(session('success'))
+        <div class="alert alert-success shadow-sm">
+            {{ session('success') }}
+        </div>
+    @endif
 
-<div class="row">
+    <div class="row g-4">
 
-@foreach($products as $product)
+        @foreach($products as $product)
 
-<div class="col-md-4">
+            <div class="col-md-4 col-lg-3">
 
-<div class="card mb-4 shadow-sm">
+                <div class="card h-100 shadow-sm">
 
-<!-- Product Image -->
-<img src="{{ asset('storage/'.$product->image) }}" class="card-img-top" height="200" style="object-fit:cover;">
+                    <!-- Image -->
+                    @if($product->image)
+                        <img src="{{ asset('storage/'.$product->image) }}"
+                             height="200"
+                             style="object-fit:cover;">
+                    @endif
 
-<div class="card-body">
+                    <div class="card-body d-flex flex-column">
 
-<h5 class="card-title">{{ $product->name }}</h5>
+                        <h5 class="product-title">{{ $product->name }}</h5>
 
-<p class="card-text">{{ $product->description }}</p>
+                        <p class="text-muted small">
+                            {{ Str::limit($product->description, 80) }}
+                        </p>
 
-<h6 class="text-success">₹{{ $product->price }}</h6>
+                        <div class="mt-auto">
+                            <div class="price text-success mb-2">
+                                ₹{{ $product->price }}
+                            </div>
 
-</div>
+                            <form action="/add-to-cart/{{ $product->id }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Add to Cart
+                                </button>
+                            </form>
+                        </div>
 
-</div>
+                    </div>
 
-</div>
+                </div>
 
-@endforeach
+            </div>
 
-</div>
+        @endforeach
+
+    </div>
 
 </div>
 

@@ -12,4 +12,9 @@ class Product extends Model
         'price',
         'image'
     ];
+
+    public function orderItems()
+{
+    return $this->hasMany(OrderItem::class);
+}
 }

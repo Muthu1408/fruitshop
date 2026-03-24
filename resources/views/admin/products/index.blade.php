@@ -2,59 +2,98 @@
 
 @section('content')
 
-<h2 class="mb-3">Products</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">Products</h4>
 
-<a href="/admin/products/create" class="btn btn-primary mb-3">Add Product</a>
+    <a href="/admin/products/create" class="btn btn-primary">
+        + Add Product
+    </a>
+</div>
 
-<table class="table table-bordered table-striped align-middle text-center">
+<div class="card shadow-sm border-0 rounded-3">
 
-<thead class="table-dark">
+    <div class="card-body">
 
-<tr>
-{{-- <th style="width:70px;">ID</th> --}}
-<th style="width:100px;">Image</th>
-<th>Name</th>
-<th style="width:120px;">Price</th>
-<th style="width:200px;">Action</th>
-</tr>
+        @if($products->count() > 0)
 
-</thead>
+            <div class="table-responsive">
 
-<tbody>
+                <table class="table align-middle">
 
-@foreach($products as $product)
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:80px;">Image</th>
+                            <th>Name</th>
+                            <th style="width:120px;">Price</th>
+                            <th class="text-end" style="width:180px;">Action</th>
+                        </tr>
+                    </thead>
 
-<tr>
+                    <tbody>
 
-{{-- <td>{{ $product->id }}</td> --}}
+                        @foreach($products as $product)
 
-<td>
-<img src="{{ asset('storage/'.$product->image) }}"
-     width="60"
-     height="60"
-     style="object-fit:cover; border-radius:6px;">
-</td>
+                            <tr>
 
-<td class="text-start">{{ $product->name }}</td>
+                                <td>
+                                    @if($product->image)
+                                        <img src="{{ asset('storage/'.$product->image) }}"
+                                             class="rounded shadow-sm"
+                                             width="50"
+                                             height="50"
+                                             style="object-fit:cover;">
+                                    @else
+                                        <span class="text-muted small">No Image</span>
+                                    @endif
+                                </td>
 
-<td class="text-success fw-bold">₹{{ $product->price }}</td>
+                                <td class="fw-semibold">
+                                    {{ $product->name }}
+                                </td>
 
-<td>
-<a href="/admin/products/edit/{{ $product->id }}" class="btn btn-warning btn-sm">Edit</a>
+                                <td class="text-success fw-semibold">
+                                    ₹{{ $product->price }}
+                                </td>
 
-<a href="/admin/products/delete/{{ $product->id }}"
-   class="btn btn-danger btn-sm"
-   onclick="return confirm('Are you sure you want to delete this product?')">
-   Delete
-</a>
-</td>
+                                <td class="text-end">
 
-</tr>
+                                    <a href="/admin/products/edit/{{ $product->id }}"
+                                       class="btn btn-outline-warning btn-sm me-1">
+                                        Edit
+                                    </a>
 
-@endforeach
+                                    <a href="/admin/products/delete/{{ $product->id }}"
+                                       class="btn btn-outline-danger btn-sm"
+                                       onclick="return confirm('Delete this product?')">
+                                        Delete
+                                    </a>
 
-</tbody>
+                                </td>
 
-</table>
+                            </tr>
+
+                        @endforeach
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        @else
+
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <h6 class="text-muted">No products available</h6>
+                <a href="/admin/products/create" class="btn btn-primary mt-3">
+                    Add Your First Product
+                </a>
+            </div>
+
+        @endif
+
+    </div>
+
+</div>
 
 @endsection

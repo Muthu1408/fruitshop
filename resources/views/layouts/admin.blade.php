@@ -1,58 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 
-<title>Admin Panel</title>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid #e5e5e5;
+        }
+
+        .sidebar .nav-link {
+            color: #333;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: #f1f3f5;
+        }
+
+        .sidebar .nav-link.active {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+
+        .content {
+            padding: 20px;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<nav class="navbar navbar-dark bg-dark">
+<!-- Top Navbar -->
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
 
-<div class="container-fluid">
+        <span class="navbar-brand">⚙️ Admin Panel</span>
 
-<a class="navbar-brand">Admin Panel</a>
+        <a href="/admin/logout" class="btn btn-danger btn-sm">
+            Logout
+        </a>
 
-<a href="/admin/logout" class="btn btn-danger">Logout</a>
-
-</div>
-
+    </div>
 </nav>
 
-
+<!-- Layout -->
 <div class="container-fluid">
+    <div class="row">
 
-<div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar p-3">
 
-<div class="col-md-2 bg-light vh-100 p-3">
+            <h6 class="text-muted mb-3">MENU</h6>
 
-<h5>Menu</h5>
+            <ul class="nav flex-column">
 
-<ul class="nav flex-column">
+                {{-- Future Dashboard --}}
+                {{--
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}" href="/admin/dashboard">
+                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    </a>
+                </li>
+                --}}
 
-{{-- <li class="nav-item">
-<a class="nav-link" href="/admin/dashboard">Dashboard</a>
-</li> --}}
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('admin/products') ? 'active' : '' }}" href="/admin/products">
+                        <i class="bi bi-box-seam me-2"></i> Products
+                    </a>
+                </li>
 
-<li class="nav-item">
-<a class="nav-link" href="/admin/products">Products</a>
-</li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('admin/orders') ? 'active' : '' }}" href="/admin/orders">
+                        <i class="bi bi-cart me-2"></i> Orders
+                    </a>
+                </li>
 
-</ul>
+            </ul>
 
-</div>
+        </div>
 
-<div class="col-md-10 p-4">
+        <!-- Main Content -->
+        <div class="col-md-10 content">
 
-@yield('content')
+            @yield('content')
 
-</div>
+        </div>
 
-</div>
-
+    </div>
 </div>
 
 </body>
